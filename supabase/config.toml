@@ -1,0 +1,15 @@
+# Konfigurasi Edge Functions.
+# webhook & email-inbound dipanggil oleh Meta/360dialog/penyedia email, jadi tidak memakai JWT Supabase
+# (keamanannya memakai verify token, tanda tangan Meta, atau kunci ?key=).
+
+[functions.webhook]
+verify_jwt = false
+
+[functions.email-inbound]
+verify_jwt = false
+
+[functions.send-message]
+verify_jwt = true
+
+[functions.admin]
+verify_jwt = true

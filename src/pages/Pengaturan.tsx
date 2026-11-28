@@ -29,6 +29,7 @@ export default function Pengaturan() {
           <button key={t.k} role="tab" aria-selected={tab === t.k} className={tab === t.k ? "on" : ""} onClick={() => setTab(t.k)}>{t.label}</button>
         ))}
       </div>
+      <div key={tab} className="tab-panel" role="tabpanel">
       {tab === "umum" && <Umum />}
       {tab === "whatsapp" && <WhatsApp />}
       {tab === "sosmed" && (
@@ -39,6 +40,7 @@ export default function Pengaturan() {
       )}
       {tab === "email" && <Email />}
       {tab === "pengguna" && <Pengguna />}
+      </div>
     </>
   );
 }
@@ -135,7 +137,7 @@ function StatusKoneksi({ cfg }: { cfg: ChannelConfig }) {
   const cls = !cfg.aktif ? "b-mute" : cfg.status === "terhubung" ? "b-ok" : cfg.status === "galat" ? "b-danger" : "b-warn";
   const label = !cfg.aktif ? "Nonaktif" : cfg.status === "terhubung" ? "Terhubung" : cfg.status === "galat" ? "Galat" : "Belum diuji";
   return (
-    <div className={`alert ${cfg.status === "terhubung" && cfg.aktif ? "ok" : cfg.status === "galat" ? "err" : "info"}`} style={{ flexDirection: "column", gap: 4 }}>
+    <div className={`alert ${cfg.status === "terhubung" && cfg.aktif ? "ok" : cfg.status === "galat" ? "err" : "info"}`} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       <div className="row"><span className={`badge ${cls}`}>{label}</span>{cfg.terakhir_dicek && <span className="small">Dicek {tanggalJam(cfg.terakhir_dicek)}</span>}</div>
       {cfg.pesan_status && <span>{cfg.pesan_status}</span>}
     </div>
@@ -322,7 +324,7 @@ function Email() {
         <h3>Pengiriman balasan (Resend)</h3>
         <div className="form-grid">
           <Field label="Email pengirim" hint="Domain harus sudah diverifikasi di Resend, mis. hotline@dpmptsp.belukab.go.id"><input className="input" type="email" value={cfg.email_pengirim ?? ""} onChange={(e) => setCfg({ ...cfg, email_pengirim: e.target.value.trim() })} /></Field>
-          <Field label="Nama pengirim"><input className="input" value={cfg.nama_pengirim ?? ""} onChange={(e) => setCfg({ ...cfg, nama_pengirim: e.target.value })} placeholder="Hotline Perizinan DPMPTSP Belu" /></Field>
+          <Field label="Nama pengirim"><input className="input" value={cfg.nama_pengirim ?? ""} onChange={(e) => setCfg({ ...cfg, nama_pengirim: e.target.value })} placeholder="SAPA Perizinan Belu" /></Field>
         </div>
         <SecretInput label="API key Resend" ada={info.ada.api_key} value={apiKey} onChange={setApiKey} />
         <h3>Penerimaan email masuk</h3>

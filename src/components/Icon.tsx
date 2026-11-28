@@ -24,6 +24,11 @@ const P: Record<string, string> = {
   kunci: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
   orang: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6",
   tutup: "M6 6l12 12M18 6 6 18",
+  jam: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  bintang: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
+  tunggu: "M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9",
+  chat: "M4 5h16v11H9l-5 4z",
+  menu: "M4 7h16M4 12h16M4 17h16",
 };
 
 export function Icon({ name, size = 18 }: { name: keyof typeof P | string; size?: number }) {

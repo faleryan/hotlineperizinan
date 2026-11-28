@@ -1,6 +1,6 @@
-# Hotline Informasi Perizinan — DPMPTSP Kabupaten Belu
+# SAPA Perizinan Belu — DPMPTSP Kabupaten Belu
 
-Web app untuk melayani pertanyaan perizinan lewat **WhatsApp** (plus Instagram, Facebook Messenger, dan email) dengan **chatbot menu otomatis** dan **dashboard petugas**.
+**SAPA Perizinan Belu** adalah web app untuk melayani pertanyaan perizinan lewat **WhatsApp** (plus Instagram, Facebook Messenger, dan email) dengan **chatbot menu otomatis** dan **dashboard petugas**.
 
 - **Frontend:** React + TypeScript + Vite → di-deploy ke **Vercel**
 - **Backend:** **Supabase** (database Postgres, login, realtime, Edge Functions untuk webhook & chatbot)
@@ -29,6 +29,10 @@ Web app untuk melayani pertanyaan perizinan lewat **WhatsApp** (plus Instagram, 
    - `Project URL`
    - `anon public key`
    - `Project ref` (bagian `xxxx` dari `https://xxxx.supabase.co`)
+
+### Sudah memasang versi sebelumnya (nama "Hotline Perizinan")?
+
+Jalankan juga `supabase/migrations/20261128000000_rebrand_sapa.sql` di SQL Editor. File ini mengganti nama layanan dan teks pesan bot menjadi **SAPA Perizinan Belu** tanpa menyentuh data lain. Setelah itu deploy ulang fungsi `webhook` dan `send-message` (Langkah 2), lalu deploy ulang frontend di Vercel.
 
 ## Langkah 2 — Deploy Edge Functions (webhook & chatbot)
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Hotline Informasi Perizinan — DPMPTSP Kabupaten Belu
+-- SAPA Perizinan Belu — DPMPTSP Kabupaten Belu
 -- Skema database Supabase (jalankan sekali di SQL Editor atau `supabase db push`)
 -- =====================================================================
 
@@ -60,7 +60,7 @@ $$;
 create table if not exists public.settings (
   id int primary key default 1 check (id = 1),
   nama_instansi text not null default 'DPMPTSP Kabupaten Belu',
-  nama_layanan text not null default 'Hotline Informasi Perizinan',
+  nama_layanan text not null default 'SAPA Perizinan Belu',
   zona_waktu text not null default 'Asia/Makassar',
   jam_buka time not null default '08:00',
   jam_tutup time not null default '16:00',
@@ -69,11 +69,11 @@ create table if not exists public.settings (
   auto_assign boolean not null default true,
   minta_rating boolean not null default true,
   batas_tunggu_menit int not null default 15,
-  pesan_sambutan text not null default 'Selamat datang di Hotline Informasi Perizinan DPMPTSP Kabupaten Belu.',
+  pesan_sambutan text not null default 'Selamat datang di SAPA Perizinan Belu, layanan informasi perizinan DPMPTSP Kabupaten Belu.',
   pesan_menu_penutup text not null default 'Balas dengan angka pilihan Anda. Ketik 0 kapan saja untuk kembali ke menu utama.',
   pesan_handoff text not null default 'Terima kasih. Pertanyaan Anda kami teruskan ke petugas. Mohon tunggu sebentar.',
   pesan_luar_jam text not null default 'Saat ini di luar jam layanan petugas (Senin–Jumat, 08.00–16.00 WITA). Pesan Anda sudah kami terima dan akan dibalas pada jam layanan berikutnya.',
-  pesan_tutup text not null default 'Percakapan ini kami tutup. Terima kasih telah menghubungi Hotline Perizinan DPMPTSP Kabupaten Belu.',
+  pesan_tutup text not null default 'Percakapan ini kami tutup. Terima kasih telah menghubungi SAPA Perizinan Belu.',
   pesan_rating text not null default 'Mohon beri penilaian layanan kami dengan membalas angka 1 sampai 5 (5 = sangat puas).',
   updated_at timestamptz not null default now()
 );
@@ -379,7 +379,7 @@ where not exists (select 1 from public.izin_info);
 
 insert into public.templates (judul, kategori, isi)
 select * from (values
-  ('Salam pembuka', 'Umum', 'Selamat pagi Bapak/Ibu, terima kasih telah menghubungi Hotline Perizinan DPMPTSP Kabupaten Belu. Ada yang bisa kami bantu?'),
+  ('Salam pembuka', 'Umum', 'Selamat pagi Bapak/Ibu, terima kasih telah menghubungi SAPA Perizinan Belu. Ada yang bisa kami bantu?'),
   ('Jam layanan', 'Umum', 'Jam layanan kantor kami Senin–Jumat pukul 08.00–16.00 WITA.'),
   ('Minta nomor registrasi', 'Status', 'Mohon kirimkan nomor registrasi permohonan Bapak/Ibu agar kami dapat mengecek statusnya.'),
   ('Sedang diproses', 'Status', 'Permohonan Bapak/Ibu sedang dalam proses. Kami akan menginformasikan kembali bila ada perkembangan.')

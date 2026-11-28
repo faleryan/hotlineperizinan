@@ -79,6 +79,13 @@ export function CopyBox({ value, label }: { value: string; label: string }) {
   );
 }
 
-export function Loading() {
-  return <div className="empty">Memuat…</div>;
+export function Loading({ rows = 3 }: { rows?: number }) {
+  return (
+    <div className="card" aria-busy="true" aria-label="Memuat">
+      <div className="skeleton" style={{ height: 18, width: "40%" }} />
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="skeleton" style={{ height: 14, width: `${90 - i * 12}%` }} />
+      ))}
+    </div>
+  );
 }

@@ -181,7 +181,8 @@ function ChatPane({ convId, profiles, templates, onChanged, toast }: {
   }, [convId, muat]);
 
   useEffect(() => {
-    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
+    const el = bodyRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [msgs.length]);
 
   if (!conv) return <div className="chat"><div className="empty">Memuat…</div></div>;
@@ -252,7 +253,7 @@ function ChatPane({ convId, profiles, templates, onChanged, toast }: {
         <div className="chat-head">
           <Link to="/inbox" className="btn ghost icon-btn" aria-label="Kembali ke daftar"><Icon name="kembali" /></Link>
           <div className="avatar">{inisial(namaKontak(conv.contact))}</div>
-          <div style={{ flex: 1, minWidth: 160 }}>
+          <div style={{ flex: "1 1 240px", minWidth: 0 }}>
             <div style={{ fontWeight: 700 }}>{namaKontak(conv.contact)}</div>
             <div className="row small muted" style={{ flexWrap: "wrap" }}>
               <span className={`badge ${CHANNEL_CLASS[conv.channel]}`}>{CHANNEL_LABEL[conv.channel]}</span>
@@ -422,7 +423,7 @@ function DetailPane({ conv, onSaved, toast }: { conv: Conversation; onSaved: (p:
 
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h3>Data permohonan</h3>
-        <div className="copy-box">
+        <div className="copy-box search">
           <label className="sr-only" htmlFor="cari-noreg">Nomor registrasi</label>
           <input id="cari-noreg" className="input" value={noReg} onChange={(e) => setNoReg(e.target.value)} placeholder="Cari no. registrasi" onKeyDown={(e) => e.key === "Enter" && cekPermohonan()} />
           <button className="btn secondary icon-btn" onClick={cekPermohonan} aria-label="Cari permohonan"><Icon name="cari" /></button>

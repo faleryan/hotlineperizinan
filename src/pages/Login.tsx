@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { Brand } from "../components/Logo";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -29,13 +30,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={submit}>
-        <div className="brand" style={{ padding: 0 }}>
-          <div className="brand-mark">HP</div>
-          <div>
-            <b style={{ color: "#0f172a" }}>Hotline Informasi Perizinan</b>
-            <span className="muted">DPMPTSP Kabupaten Belu</span>
-          </div>
-        </div>
+        <Brand dark={false} />
         <div>
           <h1 style={{ fontSize: 22 }}>{mode === "masuk" ? "Masuk petugas" : "Daftar akun"}</h1>
           <p className="muted small" style={{ marginTop: 4 }}>

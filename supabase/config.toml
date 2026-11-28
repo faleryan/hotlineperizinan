@@ -1,3 +1,6 @@
+# ID lokal proyek (bebas, bukan Project Ref). Diperlukan oleh Supabase CLI.
+project_id = "hotline-perizinan"
+
 # Konfigurasi Edge Functions.
 # webhook & email-inbound dipanggil oleh Meta/360dialog/penyedia email, jadi tidak memakai JWT Supabase
 # (keamanannya memakai verify token, tanda tangan Meta, atau kunci ?key=).

@@ -102,7 +102,7 @@ export async function sendText(
         body: JSON.stringify({
           from: ch.config.nama_pengirim ? `${ch.config.nama_pengirim} <${ch.config.email_pengirim}>` : ch.config.email_pengirim,
           to: [to],
-          subject: opts.subject ? (opts.subject.startsWith("Re:") ? opts.subject : `Re: ${opts.subject}`) : "Balasan Hotline Perizinan",
+          subject: opts.subject ? (opts.subject.startsWith("Re:") ? opts.subject : `Re: ${opts.subject}`) : "Balasan SAPA Perizinan Belu",
           text,
         }),
       });

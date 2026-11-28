@@ -3,6 +3,7 @@ import { useAuth } from "../lib/auth";
 import { IzinInfo, MenuItem, Settings, supabase } from "../lib/supabase";
 import { Icon } from "../components/Icon";
 import { Field, Loading, useToast } from "../components/ui";
+import { LogoMark } from "../components/Logo";
 
 const AKSI: { v: MenuItem["aksi"]; label: string; hint: string }[] = [
   { v: "teks", label: "Kirim teks jawaban", hint: "Bot membalas dengan isi teks di bawah." },
@@ -102,7 +103,7 @@ export default function Chatbot() {
 
 function PesanBot({ settings, disabled, onSave }: { settings: Settings; disabled: boolean; onSave: (p: Partial<Settings>) => void }) {
   const [f, setF] = useState(settings);
-  useEffect(() => setF(settings), [settings]);
+  useEffect(() => { setF(settings); }, [settings]);
   const fields: [keyof Settings, string, string][] = [
     ["pesan_sambutan", "Pesan sambutan", "Dikirim sekali di awal percakapan, sebelum daftar menu."],
     ["pesan_menu_penutup", "Kalimat di bawah menu", ""],
@@ -146,7 +147,7 @@ function MenuTree(props: {
 function MenuNode({ item, no, ...p }: { item: MenuItem; no: number } & Parameters<typeof MenuTree>[0]) {
   const [f, setF] = useState(item);
   const [ubah, setUbah] = useState(false);
-  useEffect(() => setF(item), [item]);
+  useEffect(() => { setF(item); }, [item]);
   const aksi = AKSI.find((a) => a.v === f.aksi);
 
   const simpan = async () => {
@@ -221,8 +222,12 @@ function Simulasi({ menu, settings, izin }: { menu: MenuItem[]; settings: Settin
   const [chat, setChat] = useState<Bubble[]>([]);
   const [st, setSt] = useState<St>({ sambut: false, node: null, menunggu: null, petugas: false });
   const [input, setInput] = useState("");
+  const [mengetik, setMengetik] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => ref.current?.scrollTo({ top: ref.current.scrollHeight }), [chat]);
+  useEffect(() => {
+    const el = ref.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [chat, mengetik]);
 
   const anak = (pid: string | null) => menu.filter((m) => m.parent_id === pid).sort((a, b) => a.urutan - b.urutan);
   const daftar = (xs: { judul?: string; nama?: string }[]) => xs.map((x, i) => `${i + 1}. ${x.judul ?? x.nama}`).join("\n");
@@ -258,18 +263,25 @@ function Simulasi({ menu, settings, izin }: { menu: MenuItem[]; settings: Settin
 
   const kirim = async () => {
     const t = input.trim();
-    if (!t) return;
+    if (!t || mengetik) return;
     setInput("");
     setChat((c) => [...c, { dari: "pemohon", teks: t }]);
-    const [balas, baru] = await jawab(t, st);
-    setSt(baru);
-    setChat((c) => [...c, { dari: "bot", teks: balas }]);
+    setMengetik(true);
+    try {
+      const [[balas, baru]] = await Promise.all([jawab(t, st), new Promise((r) => setTimeout(r, 450))]);
+      setSt(baru);
+      setChat((c) => [...c, { dari: "bot", teks: balas }]);
+    } catch (e) {
+      setChat((c) => [...c, { dari: "bot", teks: `(Simulasi gagal: ${(e as Error).message})` }]);
+    } finally {
+      setMengetik(false);
+    }
   };
 
   return (
     <div className="phone">
       <div className="phone-top">
-        <div className="avatar" style={{ width: 34, height: 34, background: "#F5B700", color: "#0B2545" }}>HP</div>
+        <LogoMark size={34} />
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 700, fontSize: 14 }}>{settings.nama_layanan}</div>
           <div style={{ fontSize: 11.5, opacity: 0.85 }}>Simulasi</div>
@@ -279,6 +291,7 @@ function Simulasi({ menu, settings, izin }: { menu: MenuItem[]; settings: Settin
       <div className="phone-body" ref={ref}>
         {chat.length === 0 && <div className="sys-note">Ketik pesan apa saja, misalnya “halo”, untuk memulai.</div>}
         {chat.map((b, i) => <div key={i} className={`bubble ${b.dari === "bot" ? "bot" : "out"}`}>{b.teks}</div>)}
+        {mengetik && <div className="typing" aria-label="Bot sedang mengetik"><i /><i /><i /></div>}
       </div>
       <form className="phone-input" onSubmit={(e) => { e.preventDefault(); kirim(); }}>
         <label className="sr-only" htmlFor="sim-input">Pesan simulasi</label>
